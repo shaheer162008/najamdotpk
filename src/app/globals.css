@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  --color-cobalt: #1b2cc1;
+  --color-cobalt-light: #2d3fd6;
+  --color-signal-yellow: #ffd23f;
+  --color-ink: #0a1033;
+  --color-ink-muted: #3e4566;
+  --color-paper: #f7f8fc;
+  --color-white: #ffffff;
+  --color-mist: #e6e9ff;
+  --color-periwinkle: #aeb6f5;
+  --color-frost: #dce0ff;
+  --color-slate: #555c7e;
+  --color-line: #d5d9ee;
+  --color-line-strong: #c3c8e6;
+  --color-input-border: #7c84ad;
+  --color-footer-line: #333b66;
+  --color-focus: #ff9f1c;
+}
+
+@theme inline {
+  --color-cobalt: var(--color-cobalt);
+  --color-cobalt-light: var(--color-cobalt-light);
+  --color-signal-yellow: var(--color-signal-yellow);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-paper: var(--color-paper);
+  --color-mist: var(--color-mist);
+  --color-periwinkle: var(--color-periwinkle);
+  --color-frost: var(--color-frost);
+  --color-slate: var(--color-slate);
+  --color-line: var(--color-line);
+  --color-line-strong: var(--color-line-strong);
+  --color-input-border: var(--color-input-border);
+  --color-footer-line: var(--color-footer-line);
+  --color-focus: var(--color-focus);
+  --font-sans: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+}
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Signature voice waveform */
+@keyframes voice-wave {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voice-wave {
+  animation: voice-wave 1.6s ease-in-out infinite;
+}
+
+/* Hero entrance animation (runs immediately above the fold) */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-fade-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Interview answer swap transition */
+@keyframes answer-swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-answer-swap {
+  animation: answer-swap 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft live availability dot pulse */
+@keyframes live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-live-ping {
+  animation: live-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Ambient subtle float for hero portrait card */
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 6s ease-in-out infinite;
+}
+
+/* Brand logo bar bounce on hover */
+@keyframes logo-bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.62);
+  }
+}
+
+.brand-logo-group:hover .brand-bar-1 {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: logo-bar-pulse 0.55s ease-in-out 0s 1;
+}
+
+.brand-logo-group:hover .brand-bar-2 {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: logo-bar-pulse 0.55s ease-in-out 0.08s 1;
+}
+
+.brand-logo-group:hover .brand-bar-3 {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: logo-bar-pulse 0.55s ease-in-out 0.16s 1;
+}
+
+.brand-logo-group:hover .brand-bar-4 {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: logo-bar-pulse 0.55s ease-in-out 0.24s 1;
+}
+
+/* Mobile menu reveal */
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-menu-drop {
+  animation: menu-drop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-voice-wave,
+  .animate-hero-enter,
+  .animate-answer-swap,
+  .animate-live-ping,
+  .animate-gentle-float,
+  .animate-menu-drop,
+  .brand-logo-group:hover .brand-bar-1,
+  .brand-logo-group:hover .brand-bar-2,
+  .brand-logo-group:hover .brand-bar-3,
+  .brand-logo-group:hover .brand-bar-4 {
+    animation: none !important;
+  }
+}
